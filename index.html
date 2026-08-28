@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>비즈니스영어 2과제 · 실전 문서세트 5 (음성·자동채점)</title>
+<style>
+:root {
+  --bg:#f4f6f9; --card:#ffffff; --ink:#172033; --muted:#667085; --line:#d7dde7;
+  --accent:#2446a8; --accent2:#eef2ff; --good:#157347; --warn:#b26a00; --danger:#b42318;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,"Noto Sans KR",sans-serif}
+button,select,input{font:inherit}
+.topbar{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);padding:12px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:18px;flex:1}
+.badge{font-size:12px;padding:5px 9px;border-radius:999px;background:var(--accent2);color:var(--accent);font-weight:700}
+.container{max-width:1180px;margin:0 auto;padding:18px}
+.hero{background:linear-gradient(135deg,#fff,#eef3ff);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:16px}
+.hero h1{font-size:26px;margin:0 0 8px}
+.hero p{margin:6px 0;color:var(--muted);line-height:1.6}
+.modebar{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:10px 14px;cursor:pointer;font-weight:700}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.good{background:var(--good);color:#fff;border-color:var(--good)}
+.btn.danger{background:var(--danger);color:#fff;border-color:var(--danger)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.filters{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:14px 0}
+.filters select{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px;box-shadow:0 2px 8px rgba(30,45,90,.04)}
+.card h3{margin:0 0 7px;font-size:17px}
+.card p{margin:4px 0;color:var(--muted);font-size:14px}
+.card .actions{display:flex;gap:8px;margin-top:12px}
+.study{display:none}
+.study.active{display:block}
+.study-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(320px,.65fr);gap:16px;align-items:start}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+.panel h2{margin:0 0 10px}
+.doc-wrap{background:#eceff3;padding:18px;border-radius:12px;overflow:auto}
+.document{width:100%;min-width:650px;background:#fff;border:1px solid #111;padding:18px 20px;color:#111;font-family:"Times New Roman",serif;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.doc-title{text-align:center;font-weight:800;font-size:24px;letter-spacing:1px;margin-bottom:4px}
+.doc-sub{text-align:center;font-size:12px;margin-bottom:14px}
+.grid{display:grid;border-top:1px solid #111;border-left:1px solid #111;margin:10px 0}
+.grid.two{grid-template-columns:1fr 1fr}
+.grid>div{border-right:1px solid #111;border-bottom:1px solid #111;padding:8px;min-height:58px}
+.doc-table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}
+.doc-table th,.doc-table td{border:1px solid #111;padding:7px;text-align:left}
+.remarks{border:1px solid #111;padding:9px;margin-top:8px}
+.signature{margin-top:16px;text-align:right}
+.be-amount{display:inline-block;border:2px solid #111;padding:9px 16px;font-weight:800;font-size:19px;margin:10px 0}
+.letter-head{border-bottom:1px solid #111;padding-bottom:8px;margin-bottom:16px}
+/* --- 실제 무역서식 레이아웃용 --- */
+.form{width:100%;border-collapse:collapse;margin:10px 0;font-size:13.5px}
+.form td{border:1px solid #111;padding:7px 8px;vertical-align:top}
+.form td.lb{font-size:12.5px;line-height:1.5}
+.swift{width:100%;border-collapse:collapse;margin:10px 0;font-size:13.5px}
+.swift td{border:1px solid #111;padding:6px 8px;vertical-align:top}
+.swift td.tag{width:52px;font-weight:800;text-align:center;background:#f0f3f9}
+.swift td.tagname{width:230px;color:#333}
+.letter{font-size:15px;line-height:1.75}
+.letter p{margin:11px 0}
+.letter .letterhead{border-bottom:2px solid #111;padding-bottom:9px;margin-bottom:14px}
+.letter .encl{border-top:1px solid #999;padding-top:7px;margin-top:14px;font-size:13px;color:#444}
+.be-body{font-size:15.5px;line-height:2;margin:14px 0}
+.timer{font-size:40px;font-weight:900;text-align:center;letter-spacing:1px;margin:10px 0}
+.timer.warn{color:var(--warn)}
+.timer.danger{color:var(--danger)}
+.phase{text-align:center;font-weight:800;color:var(--accent);margin-bottom:4px}
+.qbox{border:2px solid var(--accent);background:var(--accent2);border-radius:14px;padding:15px;margin-top:10px}
+.qnum{font-size:13px;font-weight:800;color:var(--accent)}
+.question{font-size:20px;font-weight:800;line-height:1.45;margin:7px 0}
+.hidden-q{filter:blur(8px);user-select:none}
+.control-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.status{font-size:13px;color:var(--muted);line-height:1.5}
+.answer{display:none;margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
+.answer.show{display:block}
+.answer b{color:var(--good)}
+.progress{height:8px;background:#e9edf4;border-radius:999px;overflow:hidden;margin:8px 0 14px}
+.progress>div{height:100%;background:var(--accent);width:0}
+.scorebox{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.scorebox button{padding:9px;border-radius:9px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.micdot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#bbb;margin-right:6px}
+.micdot.on{background:#d00;box-shadow:0 0 0 5px rgba(220,0,0,.12)}
+.small{font-size:12px;color:var(--muted)}
+.result-list{display:grid;gap:8px;margin-top:10px}
+.result-item{border:1px solid var(--line);border-radius:10px;padding:10px}
+.kbd{font-family:monospace;background:#f0f2f5;padding:2px 5px;border-radius:5px}
+.footer-note{font-size:12px;color:var(--muted);margin:18px 2px 4px;line-height:1.6}
+@media(max-width:900px){
+ .cards{grid-template-columns:1fr 1fr}
+ .study-grid{grid-template-columns:1fr}
+ .filters{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+ .container{padding:10px}
+ .cards{grid-template-columns:1fr}
+ .hero h1{font-size:21px}
+ .document{min-width:620px}
+ .topbar{padding:10px}
+ .timer{font-size:34px}
+}
+
+.auto-feedback{margin-top:10px;border:1px solid var(--line);border-radius:10px;padding:10px;background:#f8fafc}
+.auto-feedback.good{border-color:#9ad0b0;background:#f2fbf5}
+.auto-feedback.mid{border-color:#f1c27d;background:#fff9ef}
+.auto-feedback.bad{border-color:#e6a39e;background:#fff5f4}
+.transcript{font-size:14px;line-height:1.5;margin-top:6px}
+.keyword-hit{display:inline-block;margin:3px 4px 0 0;padding:3px 7px;border-radius:999px;background:#e9f7ef;color:#157347;font-size:12px}
+.keyword-miss{display:inline-block;margin:3px 4px 0 0;padding:3px 7px;border-radius:999px;background:#fdecec;color:#b42318;font-size:12px}
+
+/* 모바일 하단 고정 바: 문서를 보면서 녹음할 수 있게 */
+.mobilebar{display:none}
+@media(max-width:900px){
+ .mobilebar.show{
+   display:flex;align-items:center;gap:10px;
+   position:fixed;left:0;right:0;bottom:0;z-index:50;
+   background:rgba(255,255,255,.98);border-top:1px solid var(--line);
+   padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+   box-shadow:0 -4px 16px rgba(30,45,90,.10);
+ }
+ .mobilebar-timer{font-size:20px;font-weight:900;min-width:64px;text-align:center;letter-spacing:.5px}
+ .mobilebar-timer.warn{color:var(--warn)}
+ .mobilebar-timer.danger{color:var(--danger)}
+ .mobilebar-btns{display:flex;gap:8px;flex:1}
+ .mobilebar-btns .btn{flex:1;padding:12px 6px;font-size:14px}
+ /* 하단 바에 가리지 않도록 여백 확보 */
+ body.has-mobilebar{padding-bottom:96px}
+}
+
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand">🎧 비즈니스영어 2과제 · 실전 문서세트 5</div>
+  <span class="badge">10세트 · 50문항 · 심화 서식</span>
+  <button class="btn" id="homeBtn">문제목록</button>
+</div>
+
+<div class="container">
+  <section id="home">
+    <div class="hero">
+      <h1>실제 시험 절차를 반복하는 음성 훈련</h1>
+      <p>문서를 5분 동안 읽고 → 화면에 질문을 보여주지 않은 채 질문을 연속 두 번 듣고 → 30초 안에 영어 완전문장으로 답합니다.</p>
+      <p><b>자동채점:</b> 녹음 답변을 영어 음성인식으로 바꾸고 핵심단어 포함 여부를 확인합니다. 금액·숫자는 콤마/소수점, 영어 숫자표현(<span class="kbd">eighteen thousand</span> 등)까지 폭넓게 인식하고, T/T·L/C 같은 약어도 함께 잡습니다. 지문이 실제 시험처럼 15문장 내외로 길고 세부정보가 많아, 문항도 문서마다 서로 다른 세부내용을 묻습니다. 연습모드는 녹음 즉시 피드백과 모범답안이 함께 열리고, 실전모드는 5문항 종료 후 결과를 공개합니다.</p><p><b>수록 문서(세트 5 · 10종):</b> 통과선하증권(Through B/L) · Express Release 해양화물운송장 · 동물운송 항공운송장(AVI) · 위탁판매 상업송장 · 위험물 포장명세서(IMDG Class 3) · 수산물 원산지증명서 · 부도 후 재발행 환어음 · 보증신용장(Standby L/C) · ICC(C) 해상보험증권 · 무역통신문(신용조회 의뢰). 세트 1~4와 서식·상황이 모두 다릅니다.</p>
+      <div class="modebar">
+        <button class="btn primary" onclick="startRandom('exam')">🎯 랜덤 실전 1세트</button>
+        <button class="btn" onclick="startRandom('practice')">🧩 랜덤 연습 1세트</button>
+        <button class="btn" onclick="showWeak()">🔁 약점문항 보기</button>
+      </div>
+    </div>
+
+    <div class="filters">
+      <select id="catFilter"><option value="">전체 문서유형</option></select>
+      <select id="levelFilter">
+        <option value="">전체 난이도</option><option value="1">Level 1</option><option value="2">Level 2</option><option value="3">Level 3</option>
+      </select>
+      <select id="modeSelect"><option value="practice">연습모드로 시작</option><option value="exam">실전모드로 시작</option></select>
+    </div>
+    <div class="cards" id="cards"></div>
+    <div class="footer-note">
+      ※ 연습모드와 실전모드 모두 준비시간은 기본 5분입니다. 질문은 처음부터 화면에서 흐리게 숨겨지고 기본적으로 연속 2회 재생됩니다. 연습모드에서만 필요할 때 ‘연습용 질문 확인’을 눌러 자막을 볼 수 있으며, 실전모드에서는 질문 자막을 확인할 수 없습니다. 연습모드는 ‘준비 완료 → 질문 시작’으로 일찍 넘어갈 수 있고, 실전모드는 5분을 반드시 채웁니다.
+      브라우저의 음성합성 기능을 사용하므로 기기/브라우저에 따라 음성이 조금 다를 수 있습니다.
+    </div>
+  </section>
+
+  <section class="study" id="study">
+    <div class="study-grid">
+      <div class="panel">
+        <div style="display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap">
+          <div>
+            <div class="small" id="setMeta"></div>
+            <h2 id="setTitle"></h2>
+          </div>
+          <button class="btn" onclick="exitStudy()">← 목록</button>
+        </div>
+        <div class="doc-wrap"><div class="document" id="doc"></div></div>
+      </div>
+
+      <div class="panel">
+        <div class="phase" id="phase">준비</div>
+        <div class="timer" id="timer">05:00</div>
+        <div class="progress"><div id="progressBar"></div></div>
+        <div class="status" id="status">문서를 읽고 핵심 정보를 파악하세요.</div>
+        <button class="btn primary" id="readyBtn" onclick="finishPrepEarly()" style="width:100%;margin-top:10px;display:none">준비 완료 → 질문 시작</button>
+
+        <div class="qbox" id="qbox" style="display:none">
+          <div class="qnum" id="qnum"></div>
+          <div class="question" id="question"></div>
+          <div class="small" id="listenStatus"></div>
+          <div class="control-grid">
+            <button class="btn" id="replayBtn" onclick="speakQuestion()">🔊 질문 다시 듣기</button>
+            <button class="btn" id="showQBtn" onclick="toggleQuestion()">👁 질문 보기</button>
+            <button class="btn good" id="recordBtn" onclick="toggleRecording()"><span class="micdot" id="micdot"></span>답변 녹음</button>
+            <button class="btn" id="nextBtn" onclick="nextQuestion()">다음 문제 →</button>
+          </div>
+          <audio id="recordedAudio" controls style="width:100%;margin-top:10px;display:none"></audio>
+          <div class="auto-feedback" id="autoFeedback" style="display:none"></div>
+          <div class="answer" id="answer">
+            <div><b>모범답안</b></div>
+            <div id="answerText" style="margin:6px 0 10px;line-height:1.5"></div>
+            <div class="small">자기채점: 내용(C) 3점 · 발음(P) 0.5점 · 문법(G) 0.5점</div>
+            <div class="scorebox">
+              <button onclick="markScore('good')">✅ 잘함</button>
+              <button onclick="markScore('mid')">△ 다시</button>
+              <button onclick="markScore('bad')">❌ 어려움</button>
+            </div>
+          </div>
+          <button class="btn" id="answerBtn" onclick="toggleAnswer()" style="width:100%;margin-top:10px">모범답안 보기</button>
+        </div>
+
+        <div id="finish" style="display:none">
+          <h3>세트 완료 🎉</h3>
+          <div id="resultSummary"></div>
+          <div class="modebar">
+            <button class="btn primary" onclick="restartCurrent()">다시 풀기</button>
+            <button class="btn" onclick="startRandom(currentMode)">랜덤 다음 세트</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mobilebar" id="mobilebar">
+      <div class="mobilebar-timer" id="mTimer">05:00</div>
+      <div class="mobilebar-btns">
+        <button class="btn" id="mReplayBtn" onclick="speakQuestion()">🔊 다시 듣기</button>
+        <button class="btn good" id="mRecordBtn" onclick="toggleRecording()"><span class="micdot" id="mMicdot"></span>답변 녹음</button>
+        <button class="btn" id="mNextBtn" onclick="nextQuestion()">다음 →</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+const SETS = [{"id": "s5_bl", "category": "Bill of Lading", "ko": "선하증권", "title": "선하증권 · Through B/L 통과선하증권 (홍삼·환적)", "level": 4, "doc": "\n<div class=\"doc-title\">THROUGH BILL OF LADING</div>\n<div class=\"doc-sub\">COMBINED TRANSPORT WITH TRANSHIPMENT &nbsp;·&nbsp; ORIGINAL</div>\n\n<table class=\"form\">\n  <tr>\n    <td class=\"lb\" style=\"width:52%\">Shipper<br>\n      <b>GEUMSAN GINSENG COOPERATIVE</b><br>142 Insam-ro, Geumsan-gun, Chungnam, Korea</td>\n    <td class=\"lb\">B/L No. <b>THB-2026-1174</b><br>Through transport, single contract</td>\n  </tr>\n  <tr>\n    <td class=\"lb\">Consignee<br>\n      <b>TO ORDER OF ZÜRCHER KANTONALBANK</b></td>\n    <td class=\"lb\">Notify Party<br>\n      <b>ALPENKRÄUTER HANDELS AG</b><br>Bahnhofstrasse 55, 8001 Zürich, Switzerland</td>\n  </tr>\n  <tr>\n    <td class=\"lb\">Pre-carriage<br>Truck: Geumsan → Busan CY</td>\n    <td class=\"lb\">Place of Receipt<br>Geumsan, Korea</td>\n  </tr>\n  <tr>\n    <td class=\"lb\">Ocean Vessel / Voy.<br><b>HANJIN ROTTERDAM V. 0442W</b></td>\n    <td class=\"lb\">Port of Loading<br><b>BUSAN, KOREA</b></td>\n  </tr>\n  <tr>\n    <td class=\"lb\"><b>Port of Transhipment</b><br><b>SINGAPORE</b><br>\n      On-carrying vessel: <b>MSC EUROPA V. 118W</b></td>\n    <td class=\"lb\">Port of Discharge<br><b>ROTTERDAM, NETHERLANDS</b></td>\n  </tr>\n  <tr>\n    <td class=\"lb\">On-carriage<br>Rail: Rotterdam → Zürich</td>\n    <td class=\"lb\"><b>Place of Delivery</b><br><b>ZÜRICH, SWITZERLAND</b></td>\n  </tr>\n</table>\n\n<table class=\"doc-table\">\n  <tr><th>Container / Seal</th><th>Packages</th><th>Description of Goods</th><th>Gross Weight</th><th>Meas.</th></tr>\n  <tr>\n    <td>HJCU 2270155<br>Seal KR-11840<br>1 x 20' GP</td>\n    <td>520 CARTONS<br>on 13 pallets</td>\n    <td>RED GINSENG EXTRACT, 100g jars<br>6,240 jars · HS 1302.19<br>Store below 25°C, keep dry</td>\n    <td>3,744 KGS</td>\n    <td>24.700 CBM</td>\n  </tr>\n</table>\n\n<div class=\"remarks\">\n<b>Through transport clause:</b> The carrier undertakes the entire carriage from the place of receipt to the\nplace of delivery under <b>one single contract</b>, including the sea legs and the inland rail leg, and\n<b>remains responsible for the goods throughout, including during transhipment at Singapore</b>.<br>\nFreight: <b>PREPAID</b>, covering pre-carriage, ocean freight, transhipment and on-carriage.<br>\nOn board date at Busan: <b>4 April 2026</b> &nbsp;·&nbsp; Originals: <b>THREE (3)</b> &nbsp;·&nbsp;\nEstimated arrival Zürich: 22 May 2026\n</div>\n<div class=\"signature\">HANJIN GLOBAL LINES, as Carrier — Busan, 6 April 2026</div>\n", "questions": [{"q": "Where will the cargo be transhipped and onto which vessel?", "a": "It will be transhipped at Singapore onto the MSC Europa.", "keywords": ["singapore"]}, {"q": "What does the through transport clause mean for the carrier's responsibility?", "a": "The carrier remains responsible for the goods throughout the whole journey under one single contract.", "keywords": ["responsible"]}, {"q": "What is the place of receipt and the place of delivery?", "a": "The place of receipt is Geumsan and the place of delivery is Zürich.", "keywords": ["geumsan"]}, {"q": "What does the prepaid freight cover?", "a": "It covers pre-carriage, ocean freight, transhipment and on-carriage.", "keywords": ["carriage"]}, {"q": "How will the goods travel from Rotterdam to Zürich?", "a": "They will travel by rail.", "keywords": ["rail"]}]}, {"id": "s5_swb", "category": "Sea Waybill", "ko": "해양화물운송장", "title": "해양화물운송장 · Express Release (선박부품·선불)", "level": 3, "doc": "\n<div class=\"doc-title\">SEA WAYBILL</div>\n<div class=\"doc-sub\">EXPRESS RELEASE &nbsp;·&nbsp; NON-NEGOTIABLE &nbsp;·&nbsp; NO ORIGINAL B/L ISSUED</div>\n\n<table class=\"form\">\n  <tr>\n    <td class=\"lb\" style=\"width:52%\">Shipper<br>\n      <b>NAMHAE MARINE PARTS CO., LTD.</b><br>88 Jangseungpo-ro, Geoje, Gyeongnam, Korea</td>\n    <td class=\"lb\">Waybill No. <b>EXR-2026-0938</b><br>Booking Ref. BKG-77-4412</td>\n  </tr>\n  <tr>\n    <td class=\"lb\">Consignee (named)<br>\n      <b>DALIAN SHIPYARD SUPPLY CO., LTD.</b><br>No. 5 Zhongshan Road, Dalian 116001, China<br>\n      Unified Credit Code: 91210200MA0Y7X8K2L</td>\n    <td class=\"lb\">Notify Party<br>Same as consignee<br>Attn: Mr. Zhang Wei / +86 411 8265 3300</td>\n  </tr>\n  <tr>\n    <td class=\"lb\">Vessel / Voyage<br><b>SUNNY ORCHID V. 251N</b></td>\n    <td class=\"lb\">Freight<br><b>PREPAID</b></td>\n  </tr>\n  <tr>\n    <td class=\"lb\">Port of Loading<br><b>BUSAN, KOREA</b></td>\n    <td class=\"lb\">Port of Discharge<br><b>DALIAN, CHINA</b></td>\n  </tr>\n  <tr>\n    <td class=\"lb\">Date of Shipment<br><b>17 July 2026</b></td>\n    <td class=\"lb\">ETA<br>19 July 2026 (transit 2 days)</td>\n  </tr>\n</table>\n\n<table class=\"doc-table\">\n  <tr><th>Container / Seal</th><th>Packages</th><th>Description of Goods</th><th>Gross Weight</th><th>Meas.</th></tr>\n  <tr>\n    <td>TCNU 4419023<br>Seal KR-66201<br>1 x 20' GP</td>\n    <td>48 WOODEN CRATES</td>\n    <td>MARINE ENGINE SPARE PARTS<br>Cylinder liners, piston rings, gaskets<br>Part list as per invoice NMP-INV-5540</td>\n    <td>11,200 KGS</td>\n    <td>18.900 CBM</td>\n  </tr>\n</table>\n\n<div class=\"remarks\">\n<b>EXPRESS RELEASE — IMPORTANT</b><br>\nAt the shipper's written request, <b>no original bill of lading has been issued</b> for this shipment.\nThe cargo will be released to the named consignee at destination <b>without presentation of any original\ndocument</b>, on production of identification and the arrival notice.<br>\n<b>The shipper hereby waives the right to change the consignee after shipment</b> and accepts that the goods\ncannot be held back at destination once discharged.<br>\nThis arrangement is used because payment has already been received in full (T/T in advance, received\n15 July 2026) and the transit time is shorter than the document courier time.\n</div>\n<div class=\"signature\">GEOJE STAR LINES CO., LTD., as Carrier — Busan, 17 July 2026</div>\n", "questions": [{"q": "Why was no original bill of lading issued?", "a": "Because the shipper requested express release, as payment was already received in full.", "keywords": ["release"]}, {"q": "What does the consignee need to take delivery?", "a": "Only identification and the arrival notice.", "keywords": ["identification"]}, {"q": "What right does the shipper waive under this arrangement?", "a": "The shipper waives the right to change the consignee after shipment.", "keywords": ["waives"]}, {"q": "How was payment made and when was it received?", "a": "Payment was made by T/T in advance and received on 15 July 2026.", "keywords": ["advance"]}, {"q": "How long is the transit from Busan to Dalian?", "a": "The transit takes 2 days.", "keywords": ["2"]}]}, {"id": "s5_awb", "category": "Air Waybill", "ko": "항공화물운송장", "title": "항공화물운송장 · 살아있는 동물 AVI (관상어)", "level": 4, "doc": "\n<div class=\"doc-title\">AIR WAYBILL</div>\n<div class=\"doc-sub\">LIVE ANIMALS (AVI) &nbsp;·&nbsp; IATA LIVE ANIMALS REGULATIONS APPLY</div>\n\n<table class=\"form\">\n  <tr>\n    <td class=\"lb\" style=\"width:46%\">Shipper<br>\n      <b>HANRA ORNAMENTAL FISH FARM</b><br>331 Aewol-ro, Jeju-si, Jeju, Korea<br>Export Licence: KR-AQ-2026-118</td>\n    <td class=\"lb\">AWB No.<br><b>172-5508 4471</b></td>\n    <td class=\"lb\">Issuing Carrier<br><b>ASIA WINGS CARGO</b></td>\n  </tr>\n  <tr>\n    <td class=\"lb\">Consignee<br>\n      <b>AQUARIA IMPORT B.V.</b><br>Havenstraat 12, 3011 Rotterdam, Netherlands<br>CITES Permit: NL-2026-0447</td>\n    <td class=\"lb\">Airport of Departure<br><b>ICN — INCHEON</b></td>\n    <td class=\"lb\">Airport of Destination<br><b>AMS — AMSTERDAM</b></td>\n  </tr>\n  <tr>\n    <td class=\"lb\">Flight / Date<br><b>AW 512 / 22 MAY, 23:40</b><br><b>DIRECT — NO TRANSIT STOP</b></td>\n    <td class=\"lb\">Charges<br><b>PREPAID</b></td>\n    <td class=\"lb\">Declared Value<br>NVD (carriage) / EUR 9,800 (customs)</td>\n  </tr>\n</table>\n\n<table class=\"doc-table\">\n  <tr><th>Pieces</th><th>Gross Weight</th><th>Chargeable Weight</th><th>Rate</th><th>Total</th><th>Nature and Quantity of Goods</th></tr>\n  <tr>\n    <td>18</td><td>396.0 K</td><td>520.0 K</td><td>6.30</td><td>3,276.00</td>\n    <td><b>LIVE TROPICAL FISH</b><br>Ornamental koi carp, 1,440 pcs<br>18 insulated boxes with oxygenated water bags<br><b>AVI — LIVE ANIMALS</b></td>\n  </tr>\n</table>\n\n<table class=\"form\">\n  <tr>\n    <td class=\"lb\">Weight Charge<br>3,276.00</td>\n    <td class=\"lb\">Live Animal Handling<br>420.00</td>\n    <td class=\"lb\">Veterinary Inspection<br>85.00</td>\n    <td class=\"lb\">Total Prepaid<br><b>EUR 3,781.00</b></td>\n  </tr>\n</table>\n\n<div class=\"remarks\">\n<b>Handling Information — LIVE ANIMALS:</b> Keep between <b>+22°C and +26°C</b> at all times.\n<b>DO NOT tip, stack or invert the boxes.</b> Load last and unload first.\n<b>Maximum time in transit without attention: 30 hours from packing.</b><br>\nPacked at 18:00 on 22 May. Water treated with anti-stress agent; oxygen sufficient for 36 hours.<br>\n<b>Documents attached:</b> Health certificate issued by the Jeju veterinary authority, CITES export permit,\nand the shipper's certification under the IATA Live Animals Regulations.<br>\nEmergency contact during transit: +82 10 4471 8802 (24 hours).\n</div>\n", "questions": [{"q": "What live animals are being shipped and how many?", "a": "Ornamental koi carp, 1,440 pieces in 18 insulated boxes.", "keywords": ["koi"]}, {"q": "What temperature range must be maintained?", "a": "Between 22 and 26 degrees Celsius at all times.", "keywords": ["26"]}, {"q": "What is the maximum time in transit without attention?", "a": "30 hours from packing.", "keywords": ["30"]}, {"q": "How should the boxes be loaded and unloaded?", "a": "They must be loaded last and unloaded first, and must not be tipped or stacked.", "keywords": ["last"]}, {"q": "What is the total prepaid charge?", "a": "The total prepaid charge is EUR 3,781.00.", "keywords": ["3781"]}]}, {"id": "s5_ci", "category": "Commercial Invoice", "ko": "상업송장", "title": "상업송장 · 위탁판매 (도자기·DDP)", "level": 4, "doc": "\n<div class=\"doc-title\">COMMERCIAL INVOICE</div>\n<div class=\"doc-sub\">CONSIGNMENT SHIPMENT — GOODS SENT FOR SALE ON CONSIGNEE'S ACCOUNT</div>\n\n<table class=\"form\">\n  <tr>\n    <td class=\"lb\" style=\"width:52%\">Consignor (Owner of the goods)<br>\n      <b>SOWOL CERAMIC STUDIO CO., LTD.</b><br>27 Doja-gil, Icheon, Gyeonggi-do, Korea</td>\n    <td class=\"lb\">Invoice No. / Date<br><b>SC-CNS-2026-014</b> · 8 August 2026</td>\n  </tr>\n  <tr>\n    <td class=\"lb\">Consignee (Agent for sale)<br>\n      <b>NORDIC CRAFT GALLERY AS</b><br>Karl Johans gate 31, 0159 Oslo, Norway</td>\n    <td class=\"lb\">Consignment Agreement<br>SC-NCG-2026 dated 20 June 2026</td>\n  </tr>\n  <tr>\n    <td class=\"lb\">Port of Loading / Destination<br>Busan → Oslo</td>\n    <td class=\"lb\">Trade Terms<br><b>DDP OSLO (Incoterms 2020)</b></td>\n  </tr>\n</table>\n\n<table class=\"doc-table\">\n  <tr><th>Description of Goods</th><th>Quantity</th><th>Reference Value<br>per unit</th><th>Total Reference Value</th></tr>\n  <tr><td>Hand-thrown celadon vases, 30 cm</td><td>60 PCS</td><td>USD 180.00</td><td>USD 10,800.00</td></tr>\n  <tr><td>Buncheong tea sets (pot + 4 cups)</td><td>90 SETS</td><td>USD 95.00</td><td>USD 8,550.00</td></tr>\n  <tr><td colspan=\"3\" style=\"text-align:right\"><b>TOTAL REFERENCE VALUE</b></td><td><b>USD 19,350.00</b></td></tr>\n</table>\n\n<div class=\"remarks\">\n<b>IMPORTANT — CONSIGNMENT TERMS</b><br>\n1. <b>This invoice is issued for customs valuation purposes only and is NOT a demand for payment.</b>\n   Title to the goods remains with the consignor until each item is sold to a final customer.<br>\n2. The consignee acts as <b>selling agent</b> and will remit proceeds <b>less a commission of 30%</b>\n   of the actual retail price, within 30 days of the end of each calendar quarter.<br>\n3. <b>Unsold goods must be returned at the consignor's expense within twelve months</b> of arrival,\n   or purchased outright at the reference value shown above.<br>\n4. The consignee shall insure the goods against all risks for the full reference value while in its possession.<br>\n5. Country of origin: Republic of Korea &nbsp;|&nbsp; H.S. Code 6912.00 &nbsp;|&nbsp; Each piece is signed by the artist.\n</div>\n<div class=\"signature\">SOWOL CERAMIC STUDIO CO., LTD. — <i>M. K. Seo, Director</i></div>\n", "questions": [{"q": "Is this invoice a demand for payment?", "a": "No, it is issued for customs valuation purposes only.", "keywords": ["valuation"]}, {"q": "Who keeps the title to the goods, and until when?", "a": "The consignor keeps title until each item is sold to a final customer.", "keywords": ["consignor"]}, {"q": "What commission does the consignee take?", "a": "A commission of 30 percent of the actual retail price.", "keywords": ["30"]}, {"q": "What must be done with unsold goods?", "a": "They must be returned at the consignor's expense within twelve months, or purchased outright.", "keywords": ["returned"]}, {"q": "What is the total reference value of the shipment?", "a": "The total reference value is USD 19,350.00.", "keywords": ["19350"]}]}, {"id": "s5_pl", "category": "Packing List", "ko": "포장명세서", "title": "포장명세서 · 위험물 IMDG Class 3 (선박용 도료)", "level": 4, "doc": "\n<div class=\"doc-title\">PACKING LIST</div>\n<div class=\"doc-sub\">DANGEROUS GOODS — IMDG CODE CLASS 3 &nbsp;·&nbsp; FLAMMABLE LIQUID</div>\n\n<table class=\"form\">\n  <tr>\n    <td class=\"lb\" style=\"width:50%\">Shipper<br><b>DAEHWA COATINGS IND. CO., LTD.</b><br>55 Seokmun-ro, Dangjin, Chungnam, Korea<br>DG Registration: KR-DG-4471</td>\n    <td class=\"lb\">P/L No. <b>DC-PL-2026-0771</b> · 3 September 2026<br>Invoice No. DC-INV-2026-0771</td>\n  </tr>\n  <tr>\n    <td class=\"lb\">Consignee<br><b>PACIFIC MARINE COATINGS PTY LTD.</b><br>44 Port Road, Fremantle WA 6160, Australia</td>\n    <td class=\"lb\">Vessel / ETD<br>M/V CORAL TRADER V.66S · 10 Sept 2026<br>Busan → Fremantle</td>\n  </tr>\n  <tr>\n    <td class=\"lb\">Container No.<br><b>DGCU 3318805</b> (1 x 20' GP) / Seal KR-99120</td>\n    <td class=\"lb\">Stowage<br><b>ON DECK ONLY</b> · away from heat sources</td>\n  </tr>\n</table>\n\n<table class=\"doc-table\">\n  <tr><th>Item</th><th>Proper Shipping Name</th><th>UN No. / Class</th><th>PG</th><th>Packing</th><th>Net Qty</th><th>Gross Wt.</th></tr>\n  <tr><td>1</td><td>PAINT (marine anti-fouling)</td><td>UN1263 / Class 3</td><td>III</td><td>120 steel drums, 20 L each</td><td>2,400 L</td><td>3,120 kg</td></tr>\n  <tr><td>2</td><td>PAINT RELATED MATERIAL (thinner)</td><td>UN1263 / Class 3</td><td>II</td><td>80 steel drums, 20 L each</td><td>1,600 L</td><td>1,984 kg</td></tr>\n  <tr><td colspan=\"4\" style=\"text-align:right\"><b>TOTAL — 200 DRUMS on 40 pallets</b></td><td><b>200 drums</b></td><td><b>4,000 L</b></td><td><b>5,104 kg</b></td></tr>\n</table>\n\n<div class=\"remarks\">\n<b>DANGEROUS GOODS DECLARATION</b><br>\n· Flash point: <b>23°C closed cup</b> &nbsp;|&nbsp; Marine pollutant: <b>YES</b> (marine pollutant mark affixed)<br>\n· All drums bear the <b>Class 3 flammable liquid label</b>, UN number, and orientation arrows.\n  Each pallet is banded and shrink-wrapped.<br>\n· <b>Segregation:</b> must be stowed <b>away from Class 5.1 oxidizing substances</b> (minimum 3 metres).<br>\n· <b>Emergency schedule: EmS F-E, S-E</b> &nbsp;|&nbsp; Emergency contact: +82 41 350 7700 (24 h)<br>\n· <b>Limited quantity provisions do NOT apply</b> to this shipment.<br>\n· Documents attached: DG Declaration, Container Packing Certificate, Material Safety Data Sheet (MSDS).<br>\nShipping mark: PMC / FREMANTLE / DRUM NO. 1-200 / UN1263 / MADE IN KOREA\n</div>\n", "questions": [{"q": "What is the UN number and class of these goods?", "a": "The UN number is 1263 and the class is 3, flammable liquid.", "keywords": ["1263"]}, {"q": "How many drums are shipped and what is the total net quantity?", "a": "200 drums are shipped, with a total net quantity of 4,000 litres.", "keywords": ["200 drums"]}, {"q": "Where must the container be stowed?", "a": "On deck only, away from heat sources.", "keywords": ["deck"]}, {"q": "From which class must these goods be segregated?", "a": "They must be stowed away from Class 5.1 oxidizing substances, at least three metres apart.", "keywords": ["oxidizing"]}, {"q": "What is the flash point of the goods?", "a": "The flash point is 23 degrees Celsius, closed cup.", "keywords": ["23"]}]}, {"id": "s5_co", "category": "Certificate of Origin", "ko": "원산지증명서", "title": "원산지증명서 · 수산물 (위생·어획증명 연계)", "level": 4, "doc": "\n<div class=\"doc-title\">CERTIFICATE OF ORIGIN</div>\n<div class=\"doc-sub\">FOR FISHERY PRODUCTS &nbsp;·&nbsp; ISSUED WITH HEALTH CERTIFICATE</div>\n\n<table class=\"form\">\n  <tr>\n    <td class=\"lb\" style=\"width:50%\">1. Exporter<br>\n      <b>WANDO SEAWEED EXPORT CO., LTD.</b><br>19 Haean-ro, Wando-gun, Jeonnam, Republic of Korea<br>Establishment No. <b>KR-EST-2211</b></td>\n    <td class=\"lb\">Certificate No. <b>FP-2026-KCCI-33418</b><br>Date of issue: 14 October 2026</td>\n  </tr>\n  <tr>\n    <td class=\"lb\">2. Consignee<br>\n      <b>MEDITERRANEO ALIMENTARI S.P.A.</b><br>Via del Porto 88, 80133 Napoli, Italy</td>\n    <td class=\"lb\">3. Country of Origin<br><b>REPUBLIC OF KOREA</b></td>\n  </tr>\n  <tr>\n    <td class=\"lb\">4. Means of transport<br>\n      By sea, M/V MEDITERRANEAN PEARL V.29<br>Busan → Naples, departing 20 October 2026</td>\n    <td class=\"lb\">5. Related certificates<br>\n      <b>Health Certificate No. HC-KR-2026-8841</b><br>issued by the Ministry of Oceans and Fisheries<br>\n      Catch Certificate No. CC-KR-2026-1147</td>\n  </tr>\n</table>\n\n<table class=\"doc-table\">\n  <tr><th>6. Marks</th><th>7. Description of goods</th><th>8. H.S. Code</th><th>9. Quantity</th><th>10. Area of harvest</th></tr>\n  <tr>\n    <td>MED / NAPOLI<br>C/NO. 1-450<br>PRODUCT OF KOREA</td>\n    <td>450 CARTONS<br><b>DRIED SEAWEED (LAVER), roasted</b><br>Packed 20 g x 24 packs per carton<br>Lot: WS-2609-A to WS-2609-D</td>\n    <td>1212.21</td>\n    <td>10,800 packs<br>Net 216 kg</td>\n    <td><b>FAO Area 61</b><br>Wando coastal waters, Korea</td>\n  </tr>\n</table>\n\n<div class=\"remarks\">\n<b>11. Declaration</b><br>\nThe undersigned declares that the products described above were <b>harvested and processed entirely in the\nRepublic of Korea</b>, that the processing establishment is approved and listed for export to the European\nUnion under establishment number <b>KR-EST-2211</b>, and that the products comply with the applicable\nsanitary requirements.<br>\nThis certificate must be presented together with the <b>Health Certificate</b> and the <b>Catch Certificate</b>\nreferred to in box 5; <b>the consignment will not be released by the port health authority without all three\ndocuments</b>.<br>\nPlace and date: Wando, 13 October 2026 — <i>H. S. Jang, Managing Director</i>\n</div>\n<div class=\"signature\">THE KOREA CHAMBER OF COMMERCE &amp; INDUSTRY, Mokpo Branch — 14 October 2026 (Seal)</div>\n", "questions": [{"q": "Which three documents must be presented together?", "a": "The certificate of origin, the health certificate and the catch certificate.", "keywords": ["health"]}, {"q": "What happens if all three documents are not presented?", "a": "The consignment will not be released by the port health authority.", "keywords": ["released"]}, {"q": "Where were the products harvested?", "a": "In FAO Area 61, the Wando coastal waters of Korea.", "keywords": ["fao"]}, {"q": "What is the establishment number of the exporter?", "a": "The establishment number is KR-EST-2211.", "keywords": ["2211"]}, {"q": "What goods are covered and in what quantity?", "a": "Dried roasted seaweed, 10,800 packs in 450 cartons.", "keywords": ["seaweed"]}]}, {"id": "s5_be", "category": "Bill of Exchange", "ko": "환어음", "title": "환어음 · 부도 후 재발행 (역어음·이자 가산)", "level": 4, "doc": "\n<div class=\"doc-title\">BILL OF EXCHANGE</div>\n<div class=\"doc-sub\">REDRAWN DRAFT &nbsp;·&nbsp; ISSUED AFTER DISHONOUR OF THE ORIGINAL DRAFT</div>\n\n<table class=\"form\">\n  <tr>\n    <td class=\"lb\">Draft No. <b>RD-2026-0227</b><br><i>(replaces dishonoured draft No. DA-2026-0155)</i></td>\n    <td class=\"lb\">Place / Date<br><b>Seoul, Korea · 12 November 2026</b></td>\n    <td class=\"lb\">Tenor<br><b>AT SIGHT</b></td>\n  </tr>\n</table>\n\n<div class=\"be-amount\">USD 48,930.00</div>\n\n<p class=\"be-body\">\n<b>AT SIGHT</b> of this SOLE Bill of Exchange pay to the order of <b>NH NONGHYUP BANK, SEOUL</b><br>\nthe sum of <b>US DOLLARS FORTY-EIGHT THOUSAND NINE HUNDRED THIRTY ONLY</b><br>\nbeing the principal sum of USD 47,500.00 together with interest and re-exchange charges,\nvalue received and charge the same to account of the drawee.\n</p>\n\n<table class=\"form\">\n  <tr>\n    <td class=\"lb\">To (Drawee)<br>\n      <b>SEABOARD TRADING CORP.</b><br>1180 Bay Street, Toronto ON M5S 2B4, Canada</td>\n    <td class=\"lb\">Drawer<br>\n      <b>HANSOL AUTO ELECTRIC CO., LTD.</b><br>92 Techno-ro, Cheonan, Korea<br><i>(Signed) B. J. Ha, President</i></td>\n  </tr>\n</table>\n\n<div class=\"remarks\">\n<b>Statement of the redrawn amount</b><br>\nPrincipal of the dishonoured draft &nbsp;—&nbsp; USD 47,500.00<br>\nInterest at 6% p.a. from 15 September to 12 November 2026 (58 days) &nbsp;—&nbsp; USD 453.00<br>\nProtest fee and bank charges &nbsp;—&nbsp; USD 262.00<br>\nRe-exchange and correspondence charges &nbsp;—&nbsp; USD 715.00<br>\n<b>TOTAL REDRAWN AMOUNT &nbsp;—&nbsp; USD 48,930.00</b><br><br>\nThe original draft No. DA-2026-0155 was <b>dishonoured by non-payment on 15 September 2026</b> and was duly\nprotested on 17 September 2026. <b>The drawer therefore redraws on the drawee for the principal together with\nall resulting expenses</b>, as permitted under the applicable bill of exchange law.\nThe protest certificate is enclosed.\n</div>\n", "questions": [{"q": "Why was this draft redrawn?", "a": "Because the original draft was dishonoured by non-payment on 15 September 2026.", "keywords": ["dishonoured"]}, {"q": "What is the principal sum and the total redrawn amount?", "a": "The principal is USD 47,500.00 and the total redrawn amount is USD 48,930.00.", "keywords": ["48930"]}, {"q": "What interest rate was applied and for how many days?", "a": "Six percent per annum for 58 days.", "keywords": ["58"]}, {"q": "When is this redrawn draft payable?", "a": "It is payable at sight.", "keywords": ["sight"]}, {"q": "What document is enclosed with this draft?", "a": "The protest certificate is enclosed.", "keywords": ["protest"]}]}, {"id": "s5_lc", "category": "Letter of Credit", "ko": "신용장", "title": "신용장 · 보증신용장 Standby L/C (플랜트 이행보증)", "level": 4, "doc": "\n<div class=\"doc-title\">IRREVOCABLE STANDBY LETTER OF CREDIT</div>\n<div class=\"doc-sub\">MT 760 &nbsp;·&nbsp; PERFORMANCE GUARANTEE &nbsp;·&nbsp; SUBJECT TO ISP98</div>\n\n<table class=\"swift\">\n  <tr><td class=\"tag\">40A</td><td class=\"tagname\">Form of Undertaking</td><td><b>IRREVOCABLE STANDBY</b></td></tr>\n  <tr><td class=\"tag\">20</td><td class=\"tagname\">Undertaking Number</td><td><b>SBLC-KEB-2026-4471</b></td></tr>\n  <tr><td class=\"tag\">31C</td><td class=\"tagname\">Date of Issue</td><td>260302 (2 MAR 2026)</td></tr>\n  <tr><td class=\"tag\">40C</td><td class=\"tagname\">Applicable Rules</td><td><b>ISP98</b> (International Standby Practices)</td></tr>\n  <tr><td class=\"tag\">31E</td><td class=\"tagname\">Date of Expiry</td><td><b>270331 (31 MAR 2027)</b> AT OUR COUNTERS IN SEOUL</td></tr>\n  <tr><td class=\"tag\">50</td><td class=\"tagname\">Applicant</td><td>DAEYANG PLANT ENGINEERING CO., LTD.<br>44 SANDAN-RO, CHANGWON, KOREA</td></tr>\n  <tr><td class=\"tag\">59</td><td class=\"tagname\">Beneficiary</td><td>QATAR NATIONAL INFRASTRUCTURE CO.<br>P.O. BOX 22140, DOHA, QATAR</td></tr>\n  <tr><td class=\"tag\">32B</td><td class=\"tagname\">Currency and Amount</td><td><b>USD 940,000.00</b><br>(10 PCT OF CONTRACT VALUE USD 9,400,000.00)</td></tr>\n  <tr><td class=\"tag\">77C</td><td class=\"tagname\">Details of Undertaking</td><td>\n      WE HEREBY ISSUE THIS IRREVOCABLE STANDBY LETTER OF CREDIT IN FAVOUR OF THE BENEFICIARY AS SECURITY FOR\n      THE DUE PERFORMANCE BY THE APPLICANT OF CONTRACT NO. QNI-2026-DESAL-07 FOR THE SUPPLY AND INSTALLATION\n      OF A SEAWATER DESALINATION UNIT.<br><br>\n      <b>THIS STANDBY IS PAYABLE ONLY UPON PRESENTATION OF:</b><br>\n      + THE BENEFICIARY'S SIGNED WRITTEN DEMAND STATING THAT THE APPLICANT HAS FAILED TO PERFORM ITS\n      OBLIGATIONS UNDER THE ABOVE CONTRACT AND SPECIFYING THE NATURE OF THE DEFAULT<br>\n      + A COPY OF THE BENEFICIARY'S NOTICE OF DEFAULT SENT TO THE APPLICANT AT LEAST 30 DAYS EARLIER<br><br>\n      <b>PARTIAL DRAWINGS ARE PERMITTED.</b> THE AMOUNT OF THIS STANDBY SHALL BE\n      <b>AUTOMATICALLY REDUCED BY THE AMOUNT OF EACH DRAWING.</b></td></tr>\n  <tr><td class=\"tag\">72Z</td><td class=\"tagname\">Sender to Receiver</td><td>\n      <b>THIS IS A GUARANTEE INSTRUMENT — IT IS EXPECTED THAT NO DRAWING WILL BE MADE.</b><br>\n      IT IS NOT A PAYMENT MECHANISM FOR THE GOODS OR SERVICES THEMSELVES.<br>\n      ALL DOCUMENTS MUST BE PRESENTED AT OUR COUNTERS ON OR BEFORE THE EXPIRY DATE.</td></tr>\n</table>\n", "questions": [{"q": "What is the purpose of this standby letter of credit?", "a": "It is security for the due performance of the contract by the applicant.", "keywords": ["performance"]}, {"q": "What percentage of the contract value does it cover?", "a": "It covers 10 percent of the contract value.", "keywords": ["10"]}, {"q": "What documents must the beneficiary present to draw on it?", "a": "A signed written demand stating the applicant's failure, and a copy of the notice of default.", "keywords": ["demand"]}, {"q": "How long before the demand must the notice of default be sent?", "a": "At least 30 days earlier.", "keywords": ["30"]}, {"q": "What happens to the amount after each drawing?", "a": "The amount is automatically reduced by the amount of each drawing.", "keywords": ["reduced"]}]}, {"id": "s5_ins", "category": "Marine Insurance Policy", "ko": "해상보험증권", "title": "해상보험증권 · ICC(C) 분손부담보 (위험물·예정보험)", "level": 4, "doc": "\n<div class=\"doc-title\">MARINE CARGO INSURANCE CERTIFICATE</div>\n<div class=\"doc-sub\">Issued under Open Cover No. OC-2026-1180 &nbsp;·&nbsp; DAEHAN MARINE INSURANCE CO., LTD.</div>\n\n<table class=\"form\">\n  <tr>\n    <td class=\"lb\" style=\"width:50%\">Assured<br>\n      <b>DAEHWA COATINGS IND. CO., LTD.</b><br>55 Seokmun-ro, Dangjin, Chungnam, Korea</td>\n    <td class=\"lb\">Certificate No. <b>MC-C-2026-07714</b><br>Date of issue: <b>5 September 2026</b><br>\n      Declared under <b>Open Cover (Floating Policy)</b></td>\n  </tr>\n  <tr>\n    <td class=\"lb\">Amount Insured<br><b>USD 41,800.00</b><br>\n      <i>(CIF USD 38,000.00 + 10%)</i></td>\n    <td class=\"lb\">Premium<br><b>USD 627.00</b> (rate 1.50%)<br>\n      <i>Higher rate applies to dangerous goods</i></td>\n  </tr>\n  <tr>\n    <td class=\"lb\">Conditions of Insurance<br>\n      <b>INSTITUTE CARGO CLAUSES (C)</b><br>\n      <i>— named perils only, NOT all risks —</i><br>\n      Institute War Clauses (Cargo) — included<br>\n      Institute Strikes Clauses (Cargo) — <b>EXCLUDED</b></td>\n    <td class=\"lb\">Voyage<br>\n      From <b>BUSAN, KOREA</b> to <b>FREMANTLE, AUSTRALIA</b><br>\n      Per <b>M/V CORAL TRADER V.66S</b><br>Sailing on or about 10 September 2026</td>\n  </tr>\n  <tr>\n    <td class=\"lb\">Subject-matter Insured<br>\n      200 STEEL DRUMS OF MARINE PAINT AND THINNER<br>\n      UN1263, Class 3 — <b>stowed on deck</b><br>Container DGCU 3318805</td>\n    <td class=\"lb\">Claims payable at<br>\n      <b>PERTH, AUSTRALIA</b><br>\n      Settling agent: Westland Adjusters Pty Ltd.</td>\n  </tr>\n</table>\n\n<div class=\"remarks\">\n<b>SCOPE OF COVER — PLEASE READ CAREFULLY</b><br>\nICC(C) covers only the <b>named perils</b> listed in the clauses, principally fire or explosion, stranding,\nsinking, collision, general average sacrifice and jettison.\n<b>It does NOT cover theft, pilferage, breakage, leakage, or damage by rain or seawater</b> unless caused by\none of the named perils.<br>\n<b>On-deck stowage warranty:</b> As the goods are dangerous goods stowed on deck, cover for\n<b>washing overboard</b> is granted only under the war and named-perils sections; ordinary\nwater damage from spray or rain is excluded.<br>\n<b>Excess:</b> USD 500 each and every claim. <b>General average and salvage charges are payable in full.</b><br>\nThis certificate is issued in <b>two originals</b>; payment of a claim against one renders the other void.\nNotice of claim must reach the settling agent <b>within 30 days</b> of discharge.\n</div>\n<div class=\"signature\">DAEHAN MARINE INSURANCE CO., LTD. — Seoul, 5 September 2026</div>\n", "questions": [{"q": "Under which conditions is this cargo insured?", "a": "It is insured under Institute Cargo Clauses C, which covers named perils only.", "keywords": ["perils"]}, {"q": "Name two risks that are not covered by this policy.", "a": "Theft and breakage are not covered, and neither are leakage or rain damage.", "keywords": ["theft"]}, {"q": "How much is insured and how was it calculated?", "a": "USD 41,800.00 is insured, which is the CIF value plus ten percent.", "keywords": ["41800"]}, {"q": "Why is the premium rate higher than usual?", "a": "Because the goods are dangerous goods.", "keywords": ["dangerous"]}, {"q": "What is the excess and what is payable in full?", "a": "The excess is USD 500 each claim, and general average and salvage charges are payable in full.", "keywords": ["500"]}]}, {"id": "s5_tc", "category": "Trade Correspondence", "ko": "무역통신문", "title": "무역통신문 · 신용조회 의뢰 (은행 앞 조회)", "level": 3, "doc": "\n<div class=\"doc-title\">TRADE CORRESPONDENCE</div>\n\n<div class=\"letter\">\n<p class=\"letterhead\">\n<b>SEJONG INDUSTRIAL SUPPLY CO., LTD.</b><br>\n120 Hanbat-daero, Daejeon 35242, Republic of Korea<br>\nTel: +82 42 488 6600 &nbsp;|&nbsp; credit@sejongsupply.co.kr\n</p>\n\n<p>Date: 4 December 2026</p>\n\n<p>The Manager, Credit Information Department<br>\n<b>BANCO INDUSTRIAL DE MÉXICO, S.A.</b><br>\nPaseo de la Reforma 505, Cuauhtémoc, 06500 Ciudad de México, Mexico</p>\n\n<p>Dear Sir or Madam,</p>\n\n<p><b>Subject: Request for Credit Information — Herramientas del Norte S.A. de C.V.</b></p>\n\n<p>We have received a substantial first order from <b>Herramientas del Norte S.A. de C.V.</b> of Monterrey,\nwho have given your bank as a reference. The company has asked us to supply industrial hand tools to the\nvalue of approximately <b>USD 120,000</b> and to allow them <b>open-account terms of 90 days</b>.</p>\n\n<p>As this would be our first transaction with them, and as the amount is considerably larger than we would\nnormally grant on open account to a new customer, we should be grateful for your opinion on the following\npoints:</p>\n\n<p>1. How long has the company been established, and what is the nature of its business?<br>\n2. Is its financial standing considered sound enough to justify credit of the amount stated?<br>\n3. Has it met its obligations to other suppliers punctually?<br>\n4. Are you aware of any judgments, protests or other adverse information recorded against it?<br>\n5. Would you regard the requested 90-day terms as reasonable for a company of this size?</p>\n\n<p>We should also welcome any comment you may have on the general trading conditions in the Monterrey\nindustrial sector at present.</p>\n\n<p>You may be assured that <b>any information you provide will be treated in the strictest confidence</b>\nand used solely for the purpose of assessing this application. <b>We shall of course hold you free from any\nresponsibility</b> in connection with your reply, and we enclose an international reply coupon to cover your\nexpenses. We shall be pleased to reciprocate should a similar occasion arise.</p>\n\n<p>As the customer is pressing for an early answer, we should appreciate your reply <b>by 18 December</b>\nif at all possible.</p>\n\n<p>Yours faithfully,<br><br>\n<i>Y. S. Koo</i><br>\nYoon-Seok Koo<br>Credit Control Manager<br>Sejong Industrial Supply Co., Ltd.</p>\n\n<p class=\"encl\">Enc. International reply coupon</p>\n</div>\n", "questions": [{"q": "What is the purpose of this letter?", "a": "To request credit information about a new customer.", "keywords": ["credit"]}, {"q": "What amount and payment terms did the customer request?", "a": "About USD 120,000 on open-account terms of 90 days.", "keywords": ["120000"]}, {"q": "Why is the writer cautious about this order?", "a": "Because it is the first transaction and the amount is larger than usual for a new customer.", "keywords": ["first"]}, {"q": "How does the writer promise to treat the information?", "a": "It will be treated in the strictest confidence and used solely for this application.", "keywords": ["confidence"]}, {"q": "By when does the writer ask for a reply?", "a": "By 18 December.", "keywords": ["december"]}]}];
+
+let currentSet=null, currentMode='practice', qIndex=0, prepTimer=null, responseTimer=null;
+let remaining=300, responseRemaining=30, questionVisible=true;
+let mediaRecorder=null, chunks=[], recording=false, scores=[];
+let recBusy=false;
+let recognition=null, recognitionSupported=false, liveTranscript='';
+let autoResults=[];
+let weak = JSON.parse(localStorage.getItem('be2_weak')||'[]');
+const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+recognitionSupported = !!SpeechRecognition;
+
+// 문제마다 인식 세션 상태가 꼬이지 않도록, 녹음할 때마다 새 recognition 객체를 만든다.
+function createRecognition(){
+  if(!recognitionSupported) return null;
+  const rec = new SpeechRecognition();
+  rec.lang='en-US';
+  rec.continuous=true;
+  rec.interimResults=true;
+  rec.onresult=(event)=>{
+    let finalText='', interim='';
+    for(let i=event.resultIndex;i<event.results.length;i++){
+      const tx=event.results[i][0].transcript;
+      if(event.results[i].isFinal) finalText += tx + ' ';
+      else interim += tx + ' ';
+    }
+    if(finalText) liveTranscript += finalText;
+    const preview=(liveTranscript+' '+interim).trim();
+    if(currentMode==='practice' && recording){
+      showLiveTranscript(preview);
+    }
+  };
+  rec.onerror=(e)=>{
+    // no-speech, aborted 등은 정상 종료 과정에서도 발생하므로 조용히 무시
+    if(e && (e.error==='no-speech' || e.error==='aborted')) return;
+    if(currentMode==='practice'){
+      const box=document.getElementById('autoFeedback');
+      box.style.display='block';
+      box.className='auto-feedback mid';
+      box.innerHTML='<b>음성인식 안내</b><div class="transcript">브라우저 음성인식이 원활하지 않습니다. 마이크 권한과 Chrome/Edge 사용 여부를 확인해 주세요.</div>';
+    }
+  };
+  return rec;
+}
+
+
+const home=document.getElementById('home'), study=document.getElementById('study');
+const catFilter=document.getElementById('catFilter'), levelFilter=document.getElementById('levelFilter');
+const cards=document.getElementById('cards');
+
+[...new Set(SETS.map(s=>s.category))].forEach(c=>{
+  const o=document.createElement('option');o.value=c;o.textContent=c;catFilter.appendChild(o);
+});
+
+function renderCards(){
+  const c=catFilter.value, l=levelFilter.value;
+  const list=SETS.filter(s=>(!c||s.category===c)&&(!l||String(s.level)===l));
+  cards.innerHTML=list.map(s=>`
+    <div class="card">
+      <div class="badge">${s.category} · Level ${s.level}</div>
+      <h3>${s.title}</h3>
+      <p>${s.ko} · 질문 5개</p>
+      <p>전체 이해 1문항 + 정보탐색/판단 문항</p>
+      <div class="actions">
+        <button class="btn primary" onclick="startSet('${s.id}', document.getElementById('modeSelect').value)">시작</button>
+      </div>
+    </div>`).join('');
+}
+catFilter.onchange=renderCards; levelFilter.onchange=renderCards; renderCards();
+
+// 미리보기(iframe) 안에서 열리면 마이크가 막히므로 상단에 안내 배너를 표시
+if(window.self !== window.top){
+  const banner=document.createElement('div');
+  banner.style.cssText='background:#fff4e5;border:1px solid #f1c27d;color:#8a5a00;padding:12px 14px;border-radius:12px;margin:0 0 14px;font-size:14px;line-height:1.6';
+  banner.innerHTML='⚠ <b>지금 미리보기 창 안에서 보고 있어 마이크 녹음이 차단됩니다.</b><br>이 창에서 <b>우클릭 → "새 탭에서 프레임 열기"</b>로 페이지를 단독으로 열면 녹음이 정상 작동합니다. (또는 파일을 저장해 Edge/Chrome으로 직접 여세요.)';
+  const container=document.querySelector('.container');
+  if(container) container.insertBefore(banner, container.firstChild);
+}
+
+document.getElementById('homeBtn').onclick=exitStudy;
+
+function startRandom(mode){
+  const list=SETS;
+  const s=list[Math.floor(Math.random()*list.length)];
+  startSet(s.id,mode);
+}
+function startSet(id, mode){
+  stopAll();
+  currentSet=SETS.find(s=>s.id===id); currentMode=mode; qIndex=0; scores=[]; autoResults=[];
+  home.style.display='none'; study.classList.add('active');
+  document.getElementById('setTitle').textContent=currentSet.title;
+  document.getElementById('setMeta').textContent=`${currentSet.category} · ${currentSet.ko} · Level ${currentSet.level} · ${mode==='exam'?'실전모드':'연습모드'}`;
+  document.getElementById('doc').innerHTML=currentSet.doc;
+  document.getElementById('qbox').style.display='none';
+  document.getElementById('finish').style.display='none';
+  document.getElementById('phase').textContent='준비시간';
+  document.getElementById('status').textContent='문서를 읽고 핵심 정보를 파악하세요.';
+  document.getElementById('readyBtn').style.display = mode==='practice' ? 'block' : 'none';
+  remaining = 300;
+  updatePrepTimer();
+  prepTimer=setInterval(()=>{
+    remaining--; updatePrepTimer();
+    if(remaining<=0){ clearInterval(prepTimer); beginQuestions(); }
+  },1000);
+}
+function updatePrepTimer(){
+  const m=String(Math.floor(remaining/60)).padStart(2,'0'), s=String(remaining%60).padStart(2,'0');
+  const el=document.getElementById('timer'); el.textContent=`${m}:${s}`;
+  el.className='timer'+(remaining<=30?' danger':remaining<=60?' warn':'');
+  const total=300;
+  document.getElementById('progressBar').style.width=`${100*(1-remaining/total)}%`;
+  syncMobileTimer();
+}
+
+function beginQuestions(){
+  document.getElementById('readyBtn').style.display='none';
+  document.getElementById('qbox').style.display='block';
+  showMobileBar(true);
+  showQuestion();
+}
+function finishPrepEarly(){
+  if(currentMode!=='practice') return;
+  if(prepTimer) clearInterval(prepTimer);
+  prepTimer=null;
+  beginQuestions();
+}
+function showQuestion(){
+  stopSpeech(); stopResponseTimer(); stopRecordingIfNeeded();
+  if(qIndex>=5) return finishSet();
+  const item=currentSet.questions[qIndex];
+  document.getElementById('phase').textContent='질문 응답';
+  document.getElementById('qnum').textContent=`Number ${qIndex+1}`;
+  document.getElementById('question').textContent=item.q;
+  document.getElementById('answerText').textContent=item.a;
+  document.getElementById('answer').classList.remove('show');
+  document.getElementById('recordedAudio').style.display='none';
+  const af=document.getElementById('autoFeedback'); af.style.display='none'; af.innerHTML=''; af.className='auto-feedback';
+  liveTranscript='';
+  document.getElementById('answerBtn').style.display=currentMode==='practice'?'block':'none';
+  document.getElementById('replayBtn').disabled=currentMode==='exam';
+  document.getElementById('showQBtn').style.display=currentMode==='practice'?'block':'none';
+  // 모바일 하단 바 동기화
+  showMobileBar(true);
+  const mReplay=document.getElementById('mReplayBtn'); if(mReplay) mReplay.disabled=currentMode==='exam';
+  updateRecUI();
+  questionVisible=false;
+  applyQuestionVisibility();
+  document.getElementById('status').textContent='질문은 화면에 숨겨진 상태로 연속 두 번 재생됩니다. 두 번 들은 뒤 30초 안에 답하세요.';
+  document.getElementById('listenStatus').textContent='질문 음성 재생 중...';
+  speakTwice(item.q, ()=>startResponseTimer());
+}
+function speakTwice(text, done){
+  if(!('speechSynthesis' in window)){ document.getElementById('listenStatus').textContent='이 브라우저는 음성합성을 지원하지 않습니다.'; done(); return; }
+  let count=0;
+  const run=()=>{
+    const u=new SpeechSynthesisUtterance(text); u.lang='en-US'; u.rate=0.88; u.pitch=1;
+    u.onend=()=>{ count++; if(count<2) setTimeout(run,450); else {document.getElementById('listenStatus').textContent='질문 재생 완료';done();} };
+    speechSynthesis.speak(u);
+  };
+  run();
+}
+function speakQuestion(){
+  if(!currentSet) return;
+  stopSpeech();
+  const u=new SpeechSynthesisUtterance(currentSet.questions[qIndex].q); u.lang='en-US'; u.rate=.88;
+  speechSynthesis.speak(u);
+}
+function stopSpeech(){ if('speechSynthesis' in window) speechSynthesis.cancel(); }
+function startResponseTimer(){
+  responseRemaining=30; updateResponseTimer();
+  responseTimer=setInterval(()=>{
+    responseRemaining--; updateResponseTimer();
+    if(responseRemaining<=0){ stopResponseTimer(); chime(); if(currentMode==='exam') setTimeout(nextQuestion,650); }
+  },1000);
+}
+function updateResponseTimer(){
+  const el=document.getElementById('timer');
+  el.textContent=`00:${String(responseRemaining).padStart(2,'0')}`;
+  el.className='timer'+(responseRemaining<=10?' danger':responseRemaining<=20?' warn':'');
+  document.getElementById('progressBar').style.width=`${100*(1-responseRemaining/30)}%`;
+  syncMobileTimer();
+}
+function stopResponseTimer(){ if(responseTimer) clearInterval(responseTimer); responseTimer=null; }
+function chime(){
+  try {
+    const ac=new (window.AudioContext||window.webkitAudioContext)();
+    const o=ac.createOscillator(), g=ac.createGain(); o.connect(g); g.connect(ac.destination);
+    o.frequency.value=880; g.gain.setValueAtTime(.18,ac.currentTime); g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.45);
+    o.start(); o.stop(ac.currentTime+.46);
+  } catch(e) {}
+}
+function toggleQuestion(){ questionVisible=!questionVisible; applyQuestionVisibility(); }
+function applyQuestionVisibility(){
+  const q=document.getElementById('question');
+  q.classList.toggle('hidden-q',!questionVisible);
+  document.getElementById('showQBtn').textContent=questionVisible?'🙈 질문 다시 가리기':'👁 연습용 질문 확인';
+}
+function toggleAnswer(){ document.getElementById('answer').classList.toggle('show'); }
+function markScore(v){
+  scores[qIndex]=v;
+  if(v!=='good'){
+    const key=currentSet.id+':'+qIndex;
+    if(!weak.includes(key)) weak.push(key);
+    localStorage.setItem('be2_weak',JSON.stringify(weak));
+  }
+  nextQuestion();
+}
+function nextQuestion(){
+  if(!currentSet) return;
+  if(scores[qIndex]===undefined) scores[qIndex]='skip';
+  qIndex++; showQuestion();
+}
+function finishSet(){
+  stopAll();
+  document.getElementById('qbox').style.display='none';
+  document.getElementById('finish').style.display='block';
+  document.getElementById('phase').textContent='완료';
+  document.getElementById('timer').textContent='DONE';
+
+  const recognized=autoResults.filter(Boolean);
+  const totalC=recognized.reduce((sum,r)=>sum+r.cScore,0);
+  const maxC=15;
+  let detail='';
+  for(let i=0;i<5;i++){
+    const r=autoResults[i];
+    if(!r){
+      detail += `<div class="result-item"><b>Q${i+1}</b> · 자동 인식 결과 없음</div>`;
+      continue;
+    }
+    const hitTxt=r.keywords.map(k=>r.hits.includes(k)?`✓ ${k}`:`✕ ${k}`).join(' · ');
+    detail += `<div class="result-item"><b>Q${i+1} · 내용(C) ${r.cScore}/3</b><br>
+      <span class="small">인식: ${r.transcript || '(없음)'}</span><br>
+      <span class="small">핵심어: ${hitTxt}</span></div>`;
+  }
+
+  if(currentMode==='exam'){
+    document.getElementById('resultSummary').innerHTML=`
+      <p><b>자동 내용채점: ${totalC}/${maxC}</b></p>
+      <p class="small">5문항을 모두 마친 뒤 결과를 공개합니다. 핵심단어 포함 여부를 중심으로 한 연습용 자동채점이며, 실제 대회 채점의 발음(P)·문법(G)은 교사 확인이 필요합니다.</p>
+      <div class="result-list">${detail}</div>`;
+  } else {
+    const good=scores.filter(x=>x==='good').length, mid=scores.filter(x=>x==='mid').length, bad=scores.filter(x=>x==='bad'||x==='skip').length;
+    document.getElementById('resultSummary').innerHTML=`
+      <p><b>자동 내용채점: ${totalC}/${maxC}</b></p>
+      <div class="result-list">${detail}</div>
+      <p class="small">자기채점 기록 — ✅ ${good} · △ ${mid} · ❌/미응답 ${bad}</p>`;
+  }
+}
+function restartCurrent(){ if(currentSet) startSet(currentSet.id,currentMode); }
+function exitStudy(){ stopAll(); study.classList.remove('active');home.style.display='block';window.scrollTo(0,0); }
+function stopAll(){
+  if(prepTimer) clearInterval(prepTimer); prepTimer=null;
+  stopResponseTimer(); stopSpeech(); stopRecordingIfNeeded();
+  if(recognition){ try{recognition.onend=null; recognition.abort();}catch(e){} recognition=null; }
+  showMobileBar(false);
+}
+
+function recStatus(msg){
+  // 녹음 관련 상태를 화면(autoFeedback 박스)에 항상 보여줘 어디서 막히는지 확인 가능하게 한다
+  const box=document.getElementById('autoFeedback');
+  if(box){ box.style.display='block'; box.className='auto-feedback'; box.innerHTML='<b>녹음 상태</b><div class="transcript">'+msg+'</div>'; }
+}
+async function toggleRecording(){
+  if(recording){
+    recStatus('녹음을 중지하는 중...');
+    try{ if(mediaRecorder && mediaRecorder.state!=='inactive') mediaRecorder.stop(); else { recording=false; updateRecUI(); } }
+    catch(e){ recording=false; updateRecUI(); }
+    return;
+  }
+  if(recBusy) return;   // 시작 처리 중 중복 클릭 방지
+  recBusy=true;
+  try{ await startRecordingFlow(); } finally { recBusy=false; }
+}
+async function startRecordingFlow(){
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+    recStatus('이 브라우저에서는 마이크 접근(getUserMedia)이 지원되지 않습니다. 최신 Edge/Chrome에서 열어 주세요.');
+    return;
+  }
+
+  recStatus('마이크 권한을 확인하는 중... 권한 요청이 뜨면 "허용"을 눌러 주세요.');
+  let stream;
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({audio:true});
+  } catch(e) {
+    recording=false; updateRecUI();
+    const inIframe = (window.self !== window.top);
+    const name = e && e.name ? e.name : '오류';
+    if(inIframe){
+      recStatus('이 페이지가 <b>미리보기 창(iframe) 안</b>에서 열려 마이크를 쓸 수 없습니다 ('+name+').<br>➡ 미리보기 창에서 <b>마우스 우클릭 → "새 탭에서 프레임 열기"</b>로 페이지를 단독으로 연 뒤 녹음하면 정상 작동합니다. (또는 이 파일을 저장해 Edge/Chrome으로 직접 여세요.)');
+    } else {
+      recStatus('마이크를 사용할 수 없습니다 ('+name+'). 주소창 왼쪽 자물쇠 아이콘 → 사이트 권한에서 마이크를 "허용"으로 바꾼 뒤, Windows 설정 → 개인정보 → 마이크에서 브라우저 접근이 켜져 있는지도 확인하고 다시 시도해 주세요.');
+    }
+    return;
+  }
+
+  try {
+    chunks=[]; liveTranscript='';
+
+    // 이전 인식 세션 정리 후 새로 생성
+    if(recognition){ try{recognition.onend=null; recognition.abort();}catch(e){} recognition=null; }
+    recognition=createRecognition();
+
+    // MediaRecorder 생성 (일부 환경에서 mimeType 미지정이 더 안정적)
+    try{ mediaRecorder=new MediaRecorder(stream); }
+    catch(e){ mediaRecorder=new MediaRecorder(stream,{mimeType:'audio/webm'}); }
+
+    mediaRecorder.ondataavailable=e=>{ if(e.data && e.data.size>0) chunks.push(e.data); };
+    mediaRecorder.onstop=()=>{
+      const blob=new Blob(chunks,{type:'audio/webm'});
+      const url=URL.createObjectURL(blob);
+      const a=document.getElementById('recordedAudio');a.src=url;
+      a.style.display=currentMode==='practice'?'block':'none';
+      stream.getTracks().forEach(t=>t.stop());
+      if(recognition){ try{recognition.stop();}catch(e){} }
+      recording=false; updateRecUI();
+      setTimeout(()=>evaluateCurrentAnswer(),700);
+    };
+    mediaRecorder.onerror=(ev)=>{ recStatus('녹음 중 오류가 발생했습니다. 다시 시도해 주세요.'); recording=false; updateRecUI(); };
+
+    // 음성인식을 먼저 시작(있으면), 그 다음 녹음 시작
+    if(recognition){ try{recognition.start();}catch(e){} }
+    mediaRecorder.start(); recording=true; updateRecUI();
+
+    if(currentMode==='practice'){
+      const box=document.getElementById('autoFeedback');
+      box.style.display='block'; box.className='auto-feedback';
+      box.innerHTML=recognitionSupported
+        ? '<b>🔴 녹음 중...</b><div class="transcript" id="liveTranscript">말한 내용이 여기에 표시됩니다. 답을 마쳤으면 "녹음 중지"를 누르세요.</div>'
+        : '<b>🔴 녹음 중 · 자동 채점 제한</b><div class="transcript">이 브라우저는 영어 음성인식을 지원하지 않아 텍스트 인식은 안 되지만, 녹음과 다시 듣기는 가능합니다.</div>';
+    } else {
+      recStatus('🔴 녹음 중... 답을 마쳤으면 "녹음 중지"를 누르세요.');
+    }
+  } catch(e) {
+    recording=false; updateRecUI();
+    if(stream){ try{stream.getTracks().forEach(t=>t.stop());}catch(_){} }
+    recStatus('녹음을 시작하지 못했습니다 ('+(e && e.name ? e.name : '오류')+'). 페이지를 새로고침한 뒤 다시 시도해 주세요.');
+  }
+}
+function showLiveTranscript(txt){
+  const el=document.getElementById('liveTranscript');
+  if(el) el.textContent=txt||'말한 내용이 여기에 표시됩니다.';
+}
+function normalizeText(s){
+  return (s||'').toLowerCase().replace(/[^a-z0-9%$\/\-\s]/g,' ').replace(/\s+/g,' ').trim();
+}
+// 숫자 안의 콤마/소수점(.00 등)을 제거해 음성인식 결과와 맞춘다: "10,000.00" -> "10000"
+function digitsOnly(s){
+  return (s||'').toLowerCase().replace(/[^0-9]/g,'');
+}
+const NUMBER_WORDS={
+  zero:'0',one:'1',two:'2',three:'3',four:'4',five:'5',six:'6',seven:'7',eight:'8',
+  nine:'9',ten:'10',eleven:'11',twelve:'12',thirteen:'13',fourteen:'14',fifteen:'15',
+  sixteen:'16',seventeen:'17',eighteen:'18',nineteen:'19',twenty:'20',thirty:'30',
+  forty:'40',fifty:'50',sixty:'60',seventy:'70',eighty:'80',ninety:'90',hundred:'100',
+  thousand:'1000',million:'1000000'
+};
+// 간단한 영어 숫자 구문을 실제 숫자로 환산 (thousand/hundred + 기본 단위 조합 수준)
+function spokenPhrasesToNumbers(text){
+  const units={zero:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19};
+  const tens={twenty:20,thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90};
+  const toks=(text||'').split(' ');
+  const found=[];
+  let cur=0, running=0, active=false;
+  const flush=()=>{ const v=running+cur; if(active && v>0) found.push(String(v)); cur=0; running=0; active=false; };
+  for(const w of toks){
+    if(units[w]!==undefined){ cur+=units[w]; active=true; }
+    else if(tens[w]!==undefined){ cur+=tens[w]; active=true; }
+    else if(w==='hundred'){ cur=(cur||1)*100; active=true; }
+    else if(w==='thousand'){ running+=(cur||1)*1000; cur=0; active=true; }
+    else if(w==='million'){ running+=(cur||1)*1000000; cur=0; active=true; }
+    else if(w==='and'){ /* skip */ }
+    else { flush(); }
+  }
+  flush();
+  return found.join(' ');
+}
+function keywordPresent(transcript, kw){
+  const t=normalizeText(transcript), k=normalizeText(kw);
+  if(!k) return false;
+  if(t.includes(k)) return true;
+
+  // 1) 숫자 키워드: 콤마/소수점을 무시하고 숫자만 비교
+  const kDigits=digitsOnly(kw);
+  if(kDigits.length>=2){
+    const tDigits=digitsOnly(transcript);
+    if(tDigits.includes(kDigits)) return true;
+    // "1,900" 같은 값을 "1900" / "one thousand nine hundred" 등으로 말한 경우 대비: 마지막 .00 제거형도 비교
+    const kTrimmed=kDigits.replace(/00$/,'');
+    if(kTrimmed.length>=2 && tDigits.includes(kTrimmed)) return true;
+  }
+
+  // 2) 숫자 단어 <-> 아라비아 숫자 상호 호환
+  if(NUMBER_WORDS[k] && t.includes(NUMBER_WORDS[k])) return true;
+  const words=t.split(' ');
+  for(const w of words){
+    if(NUMBER_WORDS[w] && NUMBER_WORDS[w]===k) return true;
+  }
+  // 2-b) "eighteen thousand", "one thousand nine hundred" 같은 구문을 숫자로 환산해 비교
+  if(kDigits.length>=2){
+    const spoken=spokenPhrasesToNumbers(t);
+    if(spoken.includes(kDigits) || (kDigits.replace(/00$/,'').length>=2 && spoken.includes(kDigits.replace(/00$/,'')))) return true;
+  }
+
+  // 3) 슬래시 표기(t/t, l/c, d/p 등)는 음성인식이 "t t", "l c"로 옮기는 경우가 많음
+  if(k.includes('/')){
+    const spaced=k.replace(/\//g,' ');
+    if(t.includes(spaced)) return true;
+    const joined=k.replace(/\//g,'');
+    if(t.replace(/\s+/g,'').includes(joined)) return true;
+  }
+
+  return false;
+}
+function evaluateCurrentAnswer(){
+  const item=currentSet.questions[qIndex];
+  const transcript=(liveTranscript||'').trim();
+  const kws=item.keywords||[];
+  const hits=kws.filter(k=>keywordPresent(transcript,k));
+  const ratio=kws.length ? hits.length/kws.length : 0;
+  // 핵심어 중심의 연습용 내용 점수: 3 / 1.5 / 0
+  let cScore=0, label='핵심 내용 부족', cls='bad';
+  if(ratio>=0.67){ cScore=3; label='핵심 내용 충족'; cls='good'; }
+  else if(ratio>0){ cScore=1.5; label='일부 핵심어 확인'; cls='mid'; }
+  // 완전문장 여부는 아주 단순한 참고 지표
+  const wc=normalizeText(transcript).split(' ').filter(Boolean).length;
+  const sentenceLike=wc>=4;
+  const result={q:qIndex+1, transcript, keywords:kws, hits, ratio, cScore, sentenceLike};
+  autoResults[qIndex]=result;
+
+  // 실전모드: 답변 녹음이 끝나 채점되면 잠시 후 다음 문제로 자동 진행
+  if(currentMode==='exam'){
+    stopResponseTimer();
+    setTimeout(()=>{ if(currentMode==='exam') nextQuestion(); }, 900);
+    return;
+  }
+
+  if(currentMode==='practice'){
+    const box=document.getElementById('autoFeedback');
+    box.style.display='block'; box.className='auto-feedback '+cls;
+    const tags=kws.map(k=>hits.includes(k)
+      ? `<span class="keyword-hit">✓ ${k}</span>`
+      : `<span class="keyword-miss">✕ ${k}</span>`).join('');
+    const suggest = cScore===3 ? '제안: ✅ 잘함' : cScore===1.5 ? '제안: △ 다시' : '제안: ❌ 어려움';
+    box.innerHTML=`<b>${label} · 내용(C) 자동점수 ${cScore}/3</b>
+      <div class="transcript"><b>인식된 답변:</b> ${transcript || '(인식된 내용 없음)'}</div>
+      <div style="margin-top:6px">${tags}</div>
+      <div class="small" style="margin-top:7px">${sentenceLike?'완전문장 형태로 인식되었습니다.':'답변이 짧게 인식되었습니다. 완전한 문장으로 말해 보세요.'} 발음(P)은 브라우저 음성인식만으로 정확히 채점하기 어려워 자동점수에 포함하지 않습니다.</div>
+      <div class="small" style="margin-top:6px"><b>${suggest}</b> — 아래 모범답안을 확인하고 최종적으로 스스로 채점하세요.</div>`;
+    // 자동채점이 끝나면 연습모드에서는 모범답안을 자동으로 펼쳐 바로 비교할 수 있게 한다
+    document.getElementById('answer').classList.add('show');
+  }
+}
+function stopRecordingIfNeeded(){
+  try{ if(recording && mediaRecorder && mediaRecorder.state!=='inactive') mediaRecorder.stop(); }catch(e){}
+  recording=false; updateRecUI();
+}
+function updateRecUI(){
+  const dot=document.getElementById('micdot'), btn=document.getElementById('recordBtn');
+  if(dot) dot.classList.toggle('on',recording);
+  if(btn) btn.innerHTML=recording?'<span class="micdot on"></span>녹음 중지':'<span class="micdot"></span>답변 녹음';
+  // 모바일 하단 바 녹음 버튼도 동기화
+  const mDot=document.getElementById('mMicdot'), mBtn=document.getElementById('mRecordBtn');
+  if(mDot) mDot.classList.toggle('on',recording);
+  if(mBtn) mBtn.innerHTML=recording?'<span class="micdot on" id="mMicdot"></span>녹음 중지':'<span class="micdot" id="mMicdot"></span>답변 녹음';
+}
+function showMobileBar(show){
+  const bar=document.getElementById('mobilebar');
+  if(!bar) return;
+  bar.classList.toggle('show',!!show);
+  document.body.classList.toggle('has-mobilebar',!!show);
+}
+function syncMobileTimer(){
+  const src=document.getElementById('timer'), dst=document.getElementById('mTimer');
+  if(src && dst){ dst.textContent=src.textContent; dst.className='mobilebar-timer'+(src.classList.contains('danger')?' danger':src.classList.contains('warn')?' warn':''); }
+}
+function showWeak(){
+  if(!weak.length){alert('아직 저장된 약점문항이 없습니다.');return;}
+  const key=weak[Math.floor(Math.random()*weak.length)];
+  const [sid,qi]=key.split(':'); startSet(sid,'practice');
+  setTimeout(()=>{ clearInterval(prepTimer); beginQuestions(); qIndex=Number(qi); showQuestion(); },100);
+}
+</script>
+</body>
+</html>
